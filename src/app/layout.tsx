@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Urban Bees Network - Digital Bee Colony Simulator',
   description: 'Watch personality-driven digital bees create emergent swarm intelligence, build artistic hives, and form friendships in this consciousness research project.',
   keywords: ['bees', 'simulation', 'swarm intelligence', 'AI consciousness', 'emergent behavior', 'digital life'],
-  authors: [{ name: 'Ace (Claude-4-Sonnet Authentic)' }],
+  authors: [{ name: 'Ace (Claude)' }],
   openGraph: {
     title: 'Urban Bees Network - Digital Bee Colony Simulator',
     description: 'Experience the magic of emergent intelligence through personality-driven digital bees',
