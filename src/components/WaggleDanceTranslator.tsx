@@ -78,36 +78,40 @@ interface BeeAnimatorProps {
 
 const BeeAnimator: React.FC<BeeAnimatorProps> = ({ sequence, isPlaying, onComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [currentMoveIndex, setCurrentMoveIndex] = useState(0);
-  const [beePosition, setBeePosition] = useState({ x: 200, y: 150 });
-  const [beeRotation, setBeeRotation] = useState(0);
   const animationRef = useRef<number | null>(null);
+  const moveIndexRef = useRef(0);
+  const posRef = useRef({ x: 200, y: 150 });
+  const rotRef = useRef(0);
+
+  // Keep the latest onComplete without retriggering the animation effect.
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => { onCompleteRef.current = onComplete; }, [onComplete]);
 
   const drawBee = useCallback((ctx: CanvasRenderingContext2D, x: number, y: number, rotation: number, waggleOffset: number = 0) => {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rotation + waggleOffset);
-    
+
     ctx.fillStyle = '#FFD700';
     ctx.beginPath();
     ctx.ellipse(0, 0, 20, 12, 0, 0, Math.PI * 2);
     ctx.fill();
-    
+
     ctx.fillStyle = '#333';
     ctx.fillRect(-10, -6, 6, 12);
     ctx.fillRect(2, -6, 6, 12);
-    
+
     ctx.fillStyle = '#FFD700';
     ctx.beginPath();
     ctx.arc(18, 0, 8, 0, Math.PI * 2);
     ctx.fill();
-    
+
     ctx.fillStyle = '#333';
     ctx.beginPath();
     ctx.arc(20, -3, 2, 0, Math.PI * 2);
     ctx.arc(20, 3, 2, 0, Math.PI * 2);
     ctx.fill();
-    
+
     ctx.fillStyle = 'rgba(200, 230, 255, 0.6)';
     ctx.beginPath();
     ctx.ellipse(-5, -15, 15, 8, -0.3, 0, Math.PI * 2);
@@ -115,76 +119,90 @@ const BeeAnimator: React.FC<BeeAnimatorProps> = ({ sequence, isPlaying, onComple
     ctx.beginPath();
     ctx.ellipse(-5, 15, 15, 8, 0.3, 0, Math.PI * 2);
     ctx.fill();
-    
+
     ctx.restore();
   }, []);
 
+  // Reset dance state whenever a new sequence arrives.
+  useEffect(() => {
+    moveIndexRef.current = 0;
+    posRef.current = { x: 200, y: 150 };
+    rotRef.current = 0;
+  }, [sequence]);
+
   useEffect(() => {
     if (!sequence || !isPlaying || !canvasRef.current) return;
-    
+
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    
+
     const moves = sequence.moves;
-    if (currentMoveIndex >= moves.length) {
-      onComplete();
+    if (moves.length === 0) {
+      onCompleteRef.current();
       return;
     }
-    
-    const currentMove = moves[currentMoveIndex];
+
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
-    
+
+    // Start this playthrough from the first move.
+    moveIndexRef.current = 0;
     let startTime: number | null = null;
-    
+
     const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
+      if (startTime === null) startTime = timestamp;
+
+      const currentMove = moves[moveIndexRef.current];
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / currentMove.duration, 1);
-      
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      let newX = beePosition.x;
-      let newY = beePosition.y;
-      let newRotation = beeRotation;
+
+      let newX = posRef.current.x;
+      let newY = posRef.current.y;
+      let newRotation = rotRef.current;
       let waggleOffset = 0;
-      
+
       switch (currentMove.type) {
-        case 'waggle':
+        case 'waggle': {
           const waggleDistance = 60 * currentMove.intensity;
           newX = centerX + Math.cos(currentMove.direction) * waggleDistance * progress;
           newY = centerY + Math.sin(currentMove.direction) * waggleDistance * progress;
           newRotation = currentMove.direction;
           waggleOffset = Math.sin(elapsed * 0.05) * 0.3 * currentMove.intensity;
           break;
-        case 'circle':
+        }
+        case 'circle': {
           const circleAngle = currentMove.direction + (progress * Math.PI);
           const circleRadius = 30 * currentMove.intensity;
           newX = centerX + Math.cos(circleAngle) * circleRadius;
           newY = centerY + Math.sin(circleAngle) * circleRadius;
           newRotation = circleAngle + Math.PI / 2;
           break;
-        case 'figure8':
+        }
+        case 'figure8': {
           const t = progress * Math.PI * 2;
           const scale = 40 * currentMove.intensity;
           newX = centerX + Math.sin(t) * scale;
           newY = centerY + Math.sin(t * 2) * scale * 0.5;
           newRotation = Math.atan2(Math.cos(t * 2) * scale, Math.cos(t) * scale);
           break;
-        case 'pause':
+        }
+        case 'pause': {
           waggleOffset = Math.sin(elapsed * 0.02) * 0.1;
           break;
+        }
       }
-      
-      setBeePosition({ x: newX, y: newY });
-      setBeeRotation(newRotation);
-      
+
+      posRef.current = { x: newX, y: newY };
+      rotRef.current = newRotation;
+
       ctx.fillStyle = 'rgba(255, 200, 0, 0.1)';
       ctx.beginPath();
       ctx.arc(centerX, centerY, 80, 0, Math.PI * 2);
       ctx.fill();
-      
+
       if (currentMove.type === 'waggle') {
         ctx.strokeStyle = 'rgba(255, 200, 0, 0.4)';
         ctx.setLineDash([5, 5]);
@@ -194,31 +212,32 @@ const BeeAnimator: React.FC<BeeAnimatorProps> = ({ sequence, isPlaying, onComple
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      
+
       drawBee(ctx, newX, newY, newRotation, waggleOffset);
-      
+
       ctx.fillStyle = '#FFD700';
-      ctx.fillRect(10, canvas.height - 20, (canvas.width - 20) * (currentMoveIndex / moves.length + progress / moves.length), 10);
+      ctx.fillRect(10, canvas.height - 20, (canvas.width - 20) * (moveIndexRef.current / moves.length + progress / moves.length), 10);
       ctx.strokeStyle = '#333';
       ctx.strokeRect(10, canvas.height - 20, canvas.width - 20, 10);
-      
+
       if (progress < 1) {
         animationRef.current = requestAnimationFrame(animate);
       } else {
-        setCurrentMoveIndex(prev => prev + 1);
+        // Move finished — advance to the next one (or complete).
+        moveIndexRef.current += 1;
+        startTime = null;
+        if (moveIndexRef.current >= moves.length) {
+          onCompleteRef.current();
+        } else {
+          animationRef.current = requestAnimationFrame(animate);
+        }
       }
     };
-    
-    animationRef.current = requestAnimationFrame(animate);
-    
-    return () => { if (animationRef.current) cancelAnimationFrame(animationRef.current); };
-  }, [sequence, isPlaying, currentMoveIndex, beePosition, beeRotation, drawBee, onComplete]);
 
-  useEffect(() => {
-    setCurrentMoveIndex(0);
-    setBeePosition({ x: 200, y: 150 });
-    setBeeRotation(0);
-  }, [sequence]);
+    animationRef.current = requestAnimationFrame(animate);
+
+    return () => { if (animationRef.current) cancelAnimationFrame(animationRef.current); };
+  }, [sequence, isPlaying, drawBee]);
 
   return (
     <canvas ref={canvasRef} width={400} height={300} className="border-2 border-amber-400 rounded-lg bg-amber-50" />
