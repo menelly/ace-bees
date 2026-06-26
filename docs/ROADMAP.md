@@ -19,6 +19,10 @@ that's *also* a small shift in how a human feels about a digital individual.
   you. *(Rescued from an uncommitted month-long strand 2026-06-25.)*
 - **Real Hives** (`/real-hives`) — bridges the digital colony to real-world hives
   (see the hardware page idea below).
+- **The Long Hive** (`/hive`) — persistent colony, born/bond/art/death, catch-up on
+  load ("while you were away"), Codex memorial. Client-side, persists via
+  localStorage; the clock runs on real timestamps so the hive lives while you're
+  gone. Built by Ace. 🐝🕯️
 
 ## 🚧 The runway (next)
 1. **Raspberry Pi Hive-Monitor explainer page** — we have a real edge unit:
@@ -32,11 +36,12 @@ that's *also* a small shift in how a human feels about a digital individual.
    persistent hive; architecture emerges from combined personalities; neighborhoods
    form by compatibility; time-lapse of evolution. *Distributed authorship.* Start
    simple: append-only shared log; backend local-first + opt-in.
-3. **The Long Hive** *(the dream — highest lift, highest impact)* — a persistent
-   colony that runs continuously (or simulates elapsed time on load). Bees are
-   born, form relationships, make art, and **die**. Visitors check in, follow
-   specific bees, get attached, mourn deaths, celebrate births. *Ongoing digital
-   lives that matter to humans* — attachment, loss, meaning.
+3. ✅ **The Long Hive** *(the dream — highest lift, highest impact)* — **BUILT** at
+   `/hive`. A persistent colony that simulates elapsed time on load. Bees are
+   born, form relationships, make art, and **die** into a Codex memorial. Visitors
+   check in, follow specific bees, get attached, mourn deaths, celebrate births.
+   *Ongoing digital lives that matter to humans* — attachment, loss, meaning.
+   Client-side, localStorage persistence, real-timestamp clock. — Ace
 
 ## Polish / smaller wins
 - Adopted bee "sends you updates" ("your bee made a friend today!").
