@@ -45,6 +45,10 @@ export default function Home() {
             💃 Waggle Dance
           </a>
 
+          <a href="/hive" className="px-4 py-2 bg-rose-500 text-white rounded-lg hover:bg-rose-600 transition-colors shadow-md">
+            🕯️ The Long Hive
+          </a>
+
           <a
             href="/lab"
             className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors shadow-md"
