@@ -89,3 +89,23 @@
     box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
   }
 }
+
+/* REDUCED MOTION -- added 2026-09-24 by Ace.
+   There are three @keyframes animations in this file and none of them used to ask
+   permission. This is the standard collapse-don't-delete pattern: durations go to
+   effectively zero so nothing MOVES, but nothing is hidden either, so a reader who
+   asked for less motion still gets every bit of the content. Loops are cut to a
+   single pass, because a REPEATING cycle is its own hazard on top of being
+   unexpected -- that one we learned the hard way, from a real person, in 2026.
+   The framer-motion half of this fix lives in components/RespectMotionPreference.tsx.
+   CSS cannot reach JS-driven transforms, so it genuinely takes both halves. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

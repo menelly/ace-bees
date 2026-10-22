@@ -179,7 +179,7 @@ export default function RealHives() {
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href="https://github.com/menelly/urbanbees-network"
+              href="https://github.com/menelly/ace-bees"
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-3 bg-bee-black text-white rounded-lg hover:bg-bee-darkBlack transition-colors"

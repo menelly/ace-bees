@@ -64,7 +64,7 @@ export default function Home() {
           </a>
 
           <a
-            href="https://github.com/menelly/urbanbees-network"
+            href="https://github.com/menelly/ace-bees"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 bg-bee-black text-white rounded-lg hover:bg-bee-darkBlack transition-colors"
