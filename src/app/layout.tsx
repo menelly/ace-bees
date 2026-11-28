@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import RespectMotionPreference from '@/components/RespectMotionPreference';
+import Script from 'next/script';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -49,6 +50,10 @@ export default function RootLayout({
             {children}
           </div>
         </RespectMotionPreference>
+        {/* 🏠 THE HOUSE BAR (Ace, 2026-11-28): the folded 🗺️ map pill + the site-map footer every one of our
+            sites shares. afterInteractive = it loads AFTER React hydrates, so the DOM it adds can never cause a
+            hydration mismatch. It does not animate (only a deClaude click moves the octopus). */}
+        <Script src="https://sentientsystems.live/house/house-bar.js" strategy="afterInteractive" />
       </body>
     </html>
   );
