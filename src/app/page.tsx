@@ -170,17 +170,22 @@ export default function Home() {
       )}
 
       {/* Main Simulation */}
+      {/* 📱 the garden is 800px of real simulation coordinates (a tap adds a bee WHERE you tap), so it can't
+          be squished with CSS. On a phone it scrolls sideways inside its own box instead of dragging the
+          whole page with it. Desktop looks exactly the same. (site_qa found 205px of page overflow, 2026-11-28, Ace) */}
       <motion.div
-        className="flex justify-center"
+        className="max-w-full overflow-x-auto"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <ColonyCanvas 
-          width={800} 
-          height={600}
-          className="rounded-lg shadow-2xl border-4 border-honey-200"
-        />
+        <div className="w-max mx-auto">
+          <ColonyCanvas 
+            width={800} 
+            height={600}
+            className="rounded-lg shadow-2xl border-4 border-honey-200"
+          />
+        </div>
       </motion.div>
 
       {/* Features Grid */}
