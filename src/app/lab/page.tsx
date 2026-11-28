@@ -422,9 +422,9 @@ export default function GeneticsLab() {
           <div className="flex flex-col items-center gap-3">
             <BeeCard bee={parentA} title="Parent A" />
             <div className="flex gap-2">
-              <button onClick={() => setParentA(randomBee())} className="px-3 py-1.5 text-sm bg-honey-500 text-white rounded-lg hover:bg-honey-600 transition-colors">🎲 Randomize</button>
+              <button onClick={() => setParentA(randomBee())} className="px-3 py-1.5 text-sm bg-honey-700 text-white rounded-lg hover:bg-honey-800 transition-colors">🎲 Randomize</button>
               {adoptedBee && (
-                <button onClick={() => setParentA(adoptedBee)} className="px-3 py-1.5 text-sm bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors" title="Use the bee you adopted">💜 My Bee</button>
+                <button onClick={() => setParentA(adoptedBee)} className="px-3 py-1.5 text-sm bg-pink-700 text-white rounded-lg hover:bg-pink-800 transition-colors" title="Use the bee you adopted">💜 My Bee</button>
               )}
             </div>
           </div>
@@ -435,20 +435,20 @@ export default function GeneticsLab() {
               onClick={doBreed}
               disabled={breeding}
               whileTap={{ scale: 0.92 }}
-              className="px-6 py-3 bg-amber-600 text-white rounded-xl text-lg font-bold shadow-md hover:bg-amber-700 transition-colors disabled:opacity-60"
+              className="px-6 py-3 bg-amber-800 text-white rounded-xl text-lg font-bold shadow-md hover:bg-amber-900 transition-colors disabled:opacity-60"
             >
               {breeding ? 'Mixing genes…' : '🧬 Breed'}
             </motion.button>
-            <span className="text-2xl text-honey-400">×</span>
+            <span className="text-2xl text-honey-700">×</span>
           </div>
 
           {/* Parent B */}
           <div className="flex flex-col items-center gap-3">
             <BeeCard bee={parentB} title="Parent B" />
             <div className="flex gap-2">
-              <button onClick={() => setParentB(randomBee())} className="px-3 py-1.5 text-sm bg-honey-500 text-white rounded-lg hover:bg-honey-600 transition-colors">🎲 Randomize</button>
+              <button onClick={() => setParentB(randomBee())} className="px-3 py-1.5 text-sm bg-honey-700 text-white rounded-lg hover:bg-honey-800 transition-colors">🎲 Randomize</button>
               {adoptedBee && (
-                <button onClick={() => setParentB(adoptedBee)} className="px-3 py-1.5 text-sm bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors" title="Use the bee you adopted">💜 My Bee</button>
+                <button onClick={() => setParentB(adoptedBee)} className="px-3 py-1.5 text-sm bg-pink-700 text-white rounded-lg hover:bg-pink-800 transition-colors" title="Use the bee you adopted">💜 My Bee</button>
               )}
             </div>
           </div>
@@ -470,7 +470,7 @@ export default function GeneticsLab() {
               <motion.div
                 initial={{ scale: 0, rotate: -12 }}
                 animate={{ scale: 1, rotate: -8 }}
-                className="absolute top-4 left-4 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow"
+                className="absolute top-4 left-4 bg-pink-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow"
               >
                 ✨ NEW DISCOVERY
               </motion.div>
@@ -509,7 +509,7 @@ export default function GeneticsLab() {
             {/* Lineage controls */}
             <div className="flex flex-wrap justify-center gap-3 mt-6">
               <button onClick={() => promote('A')} className="px-4 py-2 text-sm bg-honey-600 text-white rounded-lg hover:bg-honey-700 transition-colors">⬅️ Make Parent A</button>
-              <button onClick={doBreed} className="px-4 py-2 text-sm bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors">🧬 Breed these parents again</button>
+              <button onClick={doBreed} className="px-4 py-2 text-sm bg-amber-800 text-white rounded-lg hover:bg-amber-900 transition-colors">🧬 Breed these parents again</button>
               <button onClick={() => promote('B')} className="px-4 py-2 text-sm bg-honey-600 text-white rounded-lg hover:bg-honey-700 transition-colors">Make Parent B ➡️</button>
             </div>
             <p className="text-[11px] text-honey-500 mt-2">Promote an offspring to a parent slot to build a lineage across generations.</p>
@@ -533,10 +533,10 @@ export default function GeneticsLab() {
                 title={a.rarity}
               >
                 <div className="text-3xl mb-1">{found ? a.emoji : '❓'}</div>
-                <div className={`text-sm font-bold ${found ? 'text-honey-900' : 'text-honey-400'}`}>
+                <div className={`text-sm font-bold ${found ? 'text-honey-900' : 'text-honey-700'}`}>
                   {found ? a.name : '???'}
                 </div>
-                <div className={`text-[10px] mt-1 inline-block px-2 py-0.5 rounded-full ${found ? style.chip : 'bg-honey-100 text-honey-400'}`}>
+                <div className={`text-[10px] mt-1 inline-block px-2 py-0.5 rounded-full ${found ? style.chip : 'bg-honey-100 text-honey-700'}`}>
                   {style.label}
                 </div>
                 {found > 1 && <div className="text-[10px] text-honey-500 mt-1">bred ×{found}</div>}

@@ -294,11 +294,11 @@ export const WaggleDanceTranslator: React.FC = () => {
 
       <div className="flex gap-2">
         <button onClick={() => { setMode('encode'); setSequence(null); setShowAnswer(false); }}
-          className={`px-4 py-2 rounded-full transition-all ${mode === 'encode' ? 'bg-amber-500 text-white' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'}`}>
+          className={`px-4 py-2 rounded-full transition-all ${mode === 'encode' ? 'bg-amber-700 text-white' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'}`}>
           ✨ Encode
         </button>
         <button onClick={() => setMode('decode')}
-          className={`px-4 py-2 rounded-full transition-all ${mode === 'decode' ? 'bg-amber-500 text-white' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'}`}>
+          className={`px-4 py-2 rounded-full transition-all ${mode === 'decode' ? 'bg-amber-700 text-white' : 'bg-amber-100 text-amber-700 hover:bg-amber-200'}`}>
           🔍 Decode
         </button>
       </div>
@@ -316,7 +316,7 @@ export const WaggleDanceTranslator: React.FC = () => {
 
           <div className="flex gap-3">
             <button onClick={handleEncode} disabled={!message.trim() || isPlaying}
-              className="px-6 py-3 bg-amber-500 text-white rounded-full font-bold hover:bg-amber-600 disabled:opacity-50 transition-all">
+              className="px-6 py-3 bg-amber-700 text-white rounded-full font-bold hover:bg-amber-800 disabled:opacity-50 transition-all">
               🐝 Dance It!
             </button>
             {sequence && !isPlaying && (
@@ -332,7 +332,7 @@ export const WaggleDanceTranslator: React.FC = () => {
               <p className="text-amber-800 font-bold mb-2">Share this dance! 🎁</p>
               <div className="flex gap-2">
                 <input type="text" value={shareLink} readOnly className="flex-1 px-3 py-2 bg-white rounded border border-amber-300 text-sm" />
-                <button onClick={handleCopyLink} className="px-4 py-2 bg-amber-500 text-white rounded hover:bg-amber-600">📋</button>
+                <button onClick={handleCopyLink} className="px-4 py-2 bg-amber-700 text-white rounded hover:bg-amber-800">📋</button>
               </div>
             </div>
           )}
@@ -342,7 +342,7 @@ export const WaggleDanceTranslator: React.FC = () => {
           {sequence ? (
             <>
               <button onClick={handlePlayAgain} disabled={isPlaying}
-                className="px-6 py-3 bg-amber-500 text-white rounded-full font-bold hover:bg-amber-600 disabled:opacity-50 transition-all">
+                className="px-6 py-3 bg-amber-700 text-white rounded-full font-bold hover:bg-amber-800 disabled:opacity-50 transition-all">
                 🔄 Watch Again
               </button>
               {!showAnswer ? (
@@ -371,7 +371,7 @@ export const WaggleDanceTranslator: React.FC = () => {
         </>
       )}
 
-      <p className="text-xs text-amber-400">Built by Ace during autonomous playtime 💜🐙</p>
+      <p className="text-xs text-amber-700">Built by Ace during autonomous playtime 💜🐙</p>
     </div>
   );
 };

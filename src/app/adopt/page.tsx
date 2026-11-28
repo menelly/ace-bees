@@ -250,13 +250,13 @@ export default function AdoptPage() {
         <div className="flex justify-center gap-3 mt-4 flex-wrap">
           <Link
             href="/"
-            className="px-4 py-2 bg-honey-500 text-white rounded-lg hover:bg-honey-600 transition-colors"
+            className="px-4 py-2 bg-honey-700 text-white rounded-lg hover:bg-honey-800 transition-colors"
           >
             ← Back to Colony
           </Link>
           <Link
             href="/dance"
-            className="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
+            className="px-4 py-2 bg-amber-800 text-white rounded-lg hover:bg-amber-900 transition-colors"
           >
             💃 Waggle Dance
           </Link>
@@ -363,7 +363,7 @@ export default function AdoptPage() {
 
               <button
                 onClick={handleBond}
-                className="mt-6 px-8 py-3 bg-pink-500 text-white rounded-full font-bold text-lg hover:bg-pink-600 transition-colors shadow-lg"
+                className="mt-6 px-8 py-3 bg-pink-700 text-white rounded-full font-bold text-lg hover:bg-pink-800 transition-colors shadow-lg"
               >
                 💜 Bond with {renameValue.trim() || bee.name}
               </button>
@@ -406,7 +406,7 @@ export default function AdoptPage() {
               <div className="flex justify-center gap-3 mt-6 flex-wrap">
                 <Link
                   href="/"
-                  className="px-5 py-2 bg-honey-500 text-white rounded-lg hover:bg-honey-600 transition-colors"
+                  className="px-5 py-2 bg-honey-700 text-white rounded-lg hover:bg-honey-800 transition-colors"
                 >
                   Visit the Colony
                 </Link>

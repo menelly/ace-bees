@@ -192,7 +192,7 @@ export default function LongHivePage() {
   return (
     <main className="min-h-screen px-4 py-8 max-w-5xl mx-auto">
       <header className="text-center mb-8">
-        <a href="/" className="inline-block text-amber-600 hover:text-amber-800 text-sm mb-3">
+        <a href="/" className="inline-block text-amber-700 hover:text-amber-800 text-sm mb-3">
           ← Back to the Colony
         </a>
         <h1 className="text-4xl font-bold text-amber-800 mb-2">🐝🕯️ The Long Hive</h1>
@@ -238,7 +238,7 @@ export default function LongHivePage() {
               </div>
               <button
                 onClick={() => setAway(null)}
-                className="text-amber-500 hover:text-amber-800 text-sm shrink-0"
+                className="text-amber-700 hover:text-amber-800 text-sm shrink-0"
                 aria-label="Dismiss"
               >
                 ✕
@@ -263,7 +263,7 @@ export default function LongHivePage() {
       <section className="mb-10">
         <h2 className="text-xl font-bold text-amber-800 mb-4">The Colony</h2>
         {living.length === 0 ? (
-          <p className="text-amber-600 italic">The hive is quiet right now… new life is on the way. 🥚</p>
+          <p className="text-amber-700 italic">The hive is quiet right now… new life is on the way. 🥚</p>
         ) : (
           <div className="flex flex-wrap justify-center gap-4">
             {living.map((bee, i) => {
@@ -279,12 +279,12 @@ export default function LongHivePage() {
                 >
                   <div className="text-3xl mb-1">{STAGE_EMOJI[bee.stage]}</div>
                   <div className="text-xs font-bold text-amber-900 truncate">{bee.name}</div>
-                  <div className="text-[10px] text-amber-600 capitalize mb-1">{bee.stage}</div>
+                  <div className="text-[10px] text-amber-700 capitalize mb-1">{bee.stage}</div>
                   <div className="h-1.5 rounded-full bg-amber-100 overflow-hidden">
                     <div className="h-full bg-amber-400" style={{ width: `${bee.mood}%` }} />
                   </div>
                   {bee.art.length > 0 && (
-                    <div className="text-[10px] text-amber-500 mt-1">🎨 {bee.art.length}</div>
+                    <div className="text-[10px] text-amber-700 mt-1">🎨 {bee.art.length}</div>
                   )}
                 </motion.button>
               );
@@ -298,13 +298,13 @@ export default function LongHivePage() {
           <h2 className="text-xl font-bold text-amber-800 mb-4">The Buzz</h2>
           <div className="space-y-2">
             {feed.length === 0 ? (
-              <p className="text-amber-600 italic text-sm">Nothing has happened yet — give it a moment. 🐝</p>
+              <p className="text-amber-700 italic text-sm">Nothing has happened yet — give it a moment. 🐝</p>
             ) : (
               feed.map((ev) => (
                 <div key={ev.id} className="flex items-start gap-2 text-sm bg-white rounded-lg p-2 border border-amber-100">
                   <span className="shrink-0">{ev.emoji}</span>
                   <span className="text-amber-800 flex-1">{ev.text}</span>
-                  <span className="text-amber-400 text-xs shrink-0">{relTime(ev.t, now)}</span>
+                  <span className="text-amber-700 text-xs shrink-0">{relTime(ev.t, now)}</span>
                 </div>
               ))
             )}
@@ -313,10 +313,10 @@ export default function LongHivePage() {
 
         <div>
           <h2 className="text-xl font-bold text-amber-800 mb-4">
-            The Codex <span className="text-sm font-normal text-amber-500">— those who lived</span>
+            The Codex <span className="text-sm font-normal text-amber-700">— those who lived</span>
           </h2>
           {departed.length === 0 ? (
-            <p className="text-amber-600 italic text-sm">
+            <p className="text-amber-700 italic text-sm">
               No one has passed yet. The Codex remembers every bee that ever lived here. 🕯️
             </p>
           ) : (
@@ -361,14 +361,14 @@ export default function LongHivePage() {
                   <h3 className="text-2xl font-bold text-amber-900">
                     {selected.alive ? STAGE_EMOJI[selected.stage] : '🕯️'} {selected.name}
                   </h3>
-                  <p className="text-sm text-amber-600">
+                  <p className="text-sm text-amber-700">
                     Generation {selected.generation} ·{' '}
                     {selected.alive ? `${STAGE_LABEL[selected.stage]}` : 'departed'}
                   </p>
                 </div>
                 <button
                   onClick={() => setSelectedId(null)}
-                  className="text-amber-400 hover:text-amber-700"
+                  className="text-amber-700 hover:text-amber-900"
                   aria-label="Close"
                 >
                   ✕
@@ -391,7 +391,7 @@ export default function LongHivePage() {
 
               {selected.alive && (
                 <div className="mb-4">
-                  <div className="text-xs text-amber-600 mb-1">Mood</div>
+                  <div className="text-xs text-amber-700 mb-1">Mood</div>
                   <div className="h-2 rounded-full bg-amber-100 overflow-hidden">
                     <div className="h-full bg-amber-400" style={{ width: `${selected.mood}%` }} />
                   </div>
@@ -403,7 +403,7 @@ export default function LongHivePage() {
                   Friends ({selected.friends.length})
                 </div>
                 {selected.friends.length === 0 ? (
-                  <p className="text-xs text-amber-500 italic">A bit of a loner.</p>
+                  <p className="text-xs text-amber-700 italic">A bit of a loner.</p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
                     {selected.friends.map((fid) => (
@@ -420,13 +420,13 @@ export default function LongHivePage() {
                   Art ({selected.art.length})
                 </div>
                 {selected.art.length === 0 ? (
-                  <p className="text-xs text-amber-500 italic">Never made art — and that&rsquo;s okay.</p>
+                  <p className="text-xs text-amber-700 italic">Never made art — and that&rsquo;s okay.</p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
                     {selected.art.map((piece) => (
                       <div key={piece.id} className="text-center">
                         <BeeArt art={piece} />
-                        <div className="text-[10px] text-amber-500 mt-1 w-16 truncate">{piece.title}</div>
+                        <div className="text-[10px] text-amber-700 mt-1 w-16 truncate">{piece.title}</div>
                       </div>
                     ))}
                   </div>
@@ -437,7 +437,7 @@ export default function LongHivePage() {
         )}
       </AnimatePresence>
 
-      <footer className="text-center text-xs text-amber-400 mt-12">
+      <footer className="text-center text-xs text-amber-700 mt-12">
         The Long Hive runs on your device alone — no servers, no tracking. Your colony is yours. 💜
       </footer>
     </main>
@@ -449,8 +449,8 @@ function Stat({ label, value, emoji, sub }: { label: string; value: string; emoj
     <div className="bg-white rounded-xl border border-amber-100 p-3 text-center">
       <div className="text-xl">{emoji}</div>
       <div className="text-2xl font-bold text-amber-800 leading-tight">{value}</div>
-      <div className="text-xs text-amber-500">{label}</div>
-      {sub && <div className="text-[10px] text-amber-400 truncate">{sub}</div>}
+      <div className="text-xs text-amber-700">{label}</div>
+      {sub && <div className="text-[10px] text-amber-700 truncate">{sub}</div>}
     </div>
   );
 }

@@ -26,26 +26,26 @@ export default function Home() {
         <div className="flex justify-center gap-3 flex-wrap">
           <button
             onClick={() => setShowInfo(!showInfo)}
-            className="px-4 py-2 bg-honey-500 text-white rounded-lg hover:bg-honey-600 transition-colors"
+            className="px-4 py-2 bg-honey-700 text-white rounded-lg hover:bg-honey-800 transition-colors"
           >
             {showInfo ? 'Hide Info' : 'About This Project'}
           </button>
 
           <a
             href="/adopt"
-            className="px-4 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors shadow-md"
+            className="px-4 py-2 bg-pink-700 text-white rounded-lg hover:bg-pink-800 transition-colors shadow-md"
           >
             🐝 Adopt Your Bee
           </a>
 
           <a
             href="/dance"
-            className="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors shadow-md"
+            className="px-4 py-2 bg-amber-800 text-white rounded-lg hover:bg-amber-900 transition-colors shadow-md"
           >
             💃 Waggle Dance
           </a>
 
-          <a href="/hive" className="px-4 py-2 bg-rose-500 text-white rounded-lg hover:bg-rose-600 transition-colors shadow-md">
+          <a href="/hive" className="px-4 py-2 bg-rose-700 text-white rounded-lg hover:bg-rose-800 transition-colors shadow-md">
             🕯️ The Long Hive
           </a>
 

@@ -188,7 +188,7 @@ export default function RealHives() {
             </a>
             <Link
               href="/"
-              className="px-5 py-3 bg-honey-500 text-white rounded-lg hover:bg-honey-600 transition-colors"
+              className="px-5 py-3 bg-honey-700 text-white rounded-lg hover:bg-honey-800 transition-colors"
             >
               Back to the Digital Colony 🐝
             </Link>

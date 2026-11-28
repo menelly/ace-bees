@@ -96,7 +96,7 @@ export const ColonyCanvas: React.FC<ColonyCanvasProps> = ({
             onClick={toggleSimulation}
             className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
               isRunning 
-                ? 'bg-red-500 text-white hover:bg-red-600' 
+                ? 'bg-red-700 text-white hover:bg-red-800' 
                 : 'bg-green-500 text-white hover:bg-green-600'
             }`}
           >
